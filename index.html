@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142044">
+<title></title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f3f5f8;--ink:#18213b;--muted:#7d8799;--card:#fff;--accent:#237d83;--line:#e6e9ef;--soft:#eaf1f2;--shadow:0 18px 45px #1b2a4412;--radius:24px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;transition:background .5s,color .4s;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:690px;margin:auto;padding:20px 18px 54px}
+header{display:flex;justify-content:flex-end;margin-bottom:20px}.plain-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:12px;font-size:11px}
+.opening{position:relative;padding:16px 18px;margin-bottom:24px;border-radius:18px;background:var(--soft);border:1px solid var(--line);transition:.4s}
+.opening:before{content:"";position:absolute;right:0;top:16px;bottom:16px;width:3px;border-radius:4px;background:var(--accent)}
+.opening p{margin:0;font-size:14px;line-height:2.1;padding-right:5px}.opening-tools{display:flex;justify-content:flex-start;margin-top:7px}.tiny{border:0;background:transparent;color:var(--muted);font-size:10px;padding:3px}
+.theme-wrap{display:flex;justify-content:center;margin:0 0 24px}
+.theme-btn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 15px;border-radius:999px;font-size:11px;box-shadow:var(--shadow);transition:transform .2s}
+.theme-btn:active{transform:scale(.96)}.theme-icon{width:25px;height:25px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:white;font-size:15px}
+.topic-stage{min-height:156px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;perspective:900px}
+.topic-card{width:min(100%,440px);min-height:122px;padding:25px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink);font-size:18px;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:opacity .24s ease,transform .38s cubic-bezier(.2,.8,.2,1),background .4s,color .4s,border-radius .4s}
+.topic-card.out-left{opacity:0;transform:translateX(-65px) rotateY(-9deg) scale(.96)}.topic-card.out-right{opacity:0;transform:translateX(65px) rotateY(9deg) scale(.96)}
+.topic-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin:12px 0 22px}.topic-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}.topic-nav span{min-width:54px;text-align:center;color:var(--muted);font-size:10px}
+.quote-panel{background:var(--ink);color:#fff;padding:21px;border-radius:22px;box-shadow:var(--shadow);transition:background .4s,border-radius .4s}
+.quote-kicker{font-size:10px;opacity:.65}.quote-title{font-size:13px;font-weight:700;margin-top:5px}.quote{font-size:16px;line-height:2.15;margin:16px 0 18px;min-height:55px}.quote-actions{display:flex;justify-content:flex-end}.next{border:1px solid #ffffff50;background:#ffffff15;color:white;border-radius:11px;padding:9px 13px;font-size:11px}
+.archive-open{width:100%;margin-top:20px}
+.modal-bg{display:none;position:fixed;inset:0;background:#10172988;z-index:20;align-items:flex-end;justify-content:center}.modal-bg.show{display:flex}
+.modal{width:min(100%,680px);max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:23px 23px 0 0;padding:19px 17px 28px;box-shadow:0 -10px 50px #10172922}
+@media(min-width:620px){.topic-nav{display:flex}.modal-bg{align-items:center}.modal{border-radius:22px}}
+@media(max-width:619px){.topic-nav{display:none}.topic-stage{min-height:145px}.app{padding-top:15px}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.modal-head b{font-size:14px}.close{border:0;background:var(--soft);color:var(--ink);width:33px;height:33px;border-radius:10px;font-size:19px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}.tab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 3px;font-size:10px}.tab.active{background:var(--ink);color:white}
+label{display:block;font-size:11px;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--card);color:var(--ink);font-size:12px}textarea{min-height:78px;line-height:1.9}
+.save{width:100%;border:0;background:var(--accent);color:white;border-radius:10px;padding:11px;margin-top:13px;font-size:12px}
+.manage-item{border:1px solid var(--line);border-radius:12px;padding:11px;margin:8px 0}.manage-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.manage-head b{font-size:12px}.sentence-line{display:flex;gap:7px;align-items:flex-start;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.sentence-line span{flex:1;font-size:10px;line-height:1.9}.small-action{border:0;border-radius:7px;background:var(--soft);color:var(--ink);padding:6px 8px;font-size:10px}.delete{color:#b44750}.archive-topic{border-bottom:1px solid var(--line);padding:11px 0}.archive-topic summary{font-size:12px;font-weight:700;cursor:pointer}.archive-topic p{font-size:11px;line-height:1.9;color:var(--muted)}
+.settings-card{padding:12px;background:var(--soft);border-radius:13px;margin-bottom:14px}.settings-card p{font-size:11px;margin:0 0 7px}.checkline{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11px}.checkline input{width:auto}
+
+/* Shared decorative layers */
+body{overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:0;transition:opacity .5s,background .5s}
+body:before{inset:0;opacity:.75}
+body:after{width:260px;height:260px;left:-100px;bottom:-100px;border-radius:50%;opacity:.25;filter:blur(35px)}
+.app{position:relative;z-index:1}
+.topic-card{position:relative;isolation:isolate;overflow:hidden}
+.topic-card:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0}
+.quote-panel{position:relative;overflow:hidden;isolation:isolate}
+.quote-panel:before{content:"“";position:absolute;left:17px;top:-25px;font-family:Georgia,serif;font-size:112px;line-height:1;opacity:.09;pointer-events:none}
+.opening,.theme-btn,.plain-btn,.topic-nav button,.next,.tab,.save,.small-action{transition:all .3s ease}
+button:hover{filter:brightness(1.035)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:3px}
+
+/* 01 — Editorial */
+body[data-design="1"]{--bg:#f4efe6;--ink:#292720;--muted:#82796c;--card:#fffdf8;--accent:#a34f35;--line:#ded6c9;--soft:#ebe3d7;--radius:2px;--shadow:0 12px 35px #382b1b12;background-image:linear-gradient(90deg,#00000004 1px,transparent 1px);background-size:34px 34px}
+body[data-design="1"]:before{background:radial-gradient(ellipse at 85% 8%,#d8b9a355,transparent 35%),radial-gradient(ellipse at 8% 75%,#c9b8a344,transparent 32%)}
+body[data-design="1"] .topic-card{border:0;border-bottom:2px solid var(--accent);border-radius:0;text-align:right;justify-content:flex-start;font-size:25px;min-height:150px;padding:28px 25px;box-shadow:none}
+body[data-design="1"] .quote-panel{background:#292720;color:#fffaf1;border-radius:2px 2px 2px 28px;padding:25px}
+body[data-design="1"] .quote-panel:before{font-size:150px;left:12px;top:-40px}
+body[data-design="1"] .theme-btn{border-radius:4px;box-shadow:4px 4px 0 #cbbca9}
+
+/* 02 — Botanical */
+body[data-design="2"]{--bg:#e9eee5;--ink:#29453b;--muted:#71877a;--card:#fbfff9;--accent:#54856a;--line:#d0ddcf;--soft:#dce8dc;--radius:30px;--shadow:0 18px 35px #29453b16}
+body[data-design="2"]:before{background:radial-gradient(ellipse at 100% 0%,#b6cdb866,transparent 35%),radial-gradient(ellipse at 0% 100%,#a4bea755,transparent 32%)}
+body[data-design="2"]:after{background:#6f9b77}
+body[data-design="2"] .topic-card{border-radius:44px 12px 44px 12px;border:1px solid #b8cdbb}
+body[data-design="2"] .topic-card:before{opacity:.16;background:radial-gradient(ellipse at 8% 15%,#8bb49a 0 5%,transparent 6%),radial-gradient(ellipse at 94% 85%,#8bb49a 0 7%,transparent 8%)}
+body[data-design="2"] .quote-panel{border-radius:30px 8px 30px 8px;background:#315a49}
+body[data-design="2"] .opening{border-radius:4px 24px 24px 4px}
+
+/* 03 — Soft Bloom */
+body[data-design="3"]{--bg:#f8edf2;--ink:#59394c;--muted:#9a7789;--card:#fffafd;--accent:#c06b91;--line:#efdce6;--soft:#f3e0e9;--radius:28px;--shadow:0 18px 42px #874f6b18}
+body[data-design="3"]:before{background:radial-gradient(circle at 15% 18%,#f1b9d077,transparent 28%),radial-gradient(circle at 90% 70%,#c5b6ed88,transparent 32%),radial-gradient(circle at 75% 5%,#f7d7b866,transparent 25%)}
+body[data-design="3"] .topic-card{border:0;border-radius:50% 50% 18px 18px;min-height:155px;max-width:360px}
+body[data-design="3"] .quote-panel{background:linear-gradient(145deg,#754c68,#b06c8c);border-radius:30px 30px 9px 9px}
+body[data-design="3"] .theme-icon{border-radius:50%}
+
+/* 04 — Night Studio */
+body[data-design="4"]{--bg:#141a29;--ink:#edf0fa;--muted:#a0abc1;--card:#222c40;--accent:#9ab5ff;--line:#394761;--soft:#29364e;--radius:17px;--shadow:0 22px 55px #0007}
+body[data-design="4"]:before{background:radial-gradient(circle at 80% 15%,#536cb755,transparent 30%),radial-gradient(circle at 10% 85%,#386b7655,transparent 28%)}
+body[data-design="4"]:after{background:#829cff;opacity:.16}
+body[data-design="4"] .topic-card{border-color:#52617d;background:linear-gradient(145deg,#26334b,#1d2638)}
+body[data-design="4"] .quote-panel{background:linear-gradient(135deg,#33496d,#202c43);border:1px solid #536b91;border-radius:8px 25px 8px 25px}
+body[data-design="4"] .theme-btn{background:#202b40;border-color:#4c5e7d}
+body[data-design="4"] .theme-icon{box-shadow:0 0 18px #9ab5ff88}
+
+/* 05 — Quiet Luxury */
+body[data-design="5"]{--bg:#eeeae2;--ink:#38352f;--muted:#8b8377;--card:#faf8f3;--accent:#9d8050;--line:#ddd5c7;--soft:#e9e2d5;--radius:3px;--shadow:0 10px 30px #3931250d}
+body[data-design="5"]:before{background:linear-gradient(135deg,transparent 48%,#b29b7040 48.2%,transparent 48.5%),radial-gradient(ellipse at 50% 0%,#c9b58a44,transparent 55%)}
+body[data-design="5"] .topic-card{border:1px solid #c8b995;border-radius:3px;box-shadow:inset 0 0 0 5px #faf8f3,inset 0 0 0 6px #e5dcc9;min-height:145px}
+body[data-design="5"] .quote-panel{background:#37352f;color:#f6f0e5;border:1px solid #9d8050;border-radius:3px}
+body[data-design="5"] .next{border-radius:2px;border-color:#9d8050}
+body[data-design="5"] .theme-btn{border-radius:3px}
+
+/* 06 — Indigo Motion */
+body[data-design="6"]{--bg:#e9ecfa;--ink:#30376e;--muted:#7b83b0;--card:#fff;--accent:#6876d3;--line:#d8def2;--soft:#dfe4f8;--radius:24px;--shadow:0 16px 38px #30376e1c}
+body[data-design="6"]:before{background:radial-gradient(ellipse at 0% 0%,#aab5f077,transparent 35%),radial-gradient(ellipse at 100% 90%,#c4b6f477,transparent 32%)}
+body[data-design="6"] .topic-card{border-radius:24px 24px 6px 24px;transform-origin:center bottom}
+body[data-design="6"] .quote-panel{background:linear-gradient(125deg,#30376e,#5968b5);border-radius:7px 27px 7px 27px}
+body[data-design="6"] .theme-icon{transform:rotate(-12deg);border-radius:8px 15px 8px 15px}
+
+/* 07 — Modern Brutalist */
+body[data-design="7"]{--bg:#f0efeb;--ink:#171717;--muted:#656565;--card:#fff;--accent:#ef624b;--line:#171717;--soft:#e9e7e1;--radius:0;--shadow:6px 6px 0 #171717}
+body[data-design="7"]:before{background:linear-gradient(90deg,transparent 49.7%,#1717170b 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#1717170b 50%,transparent 50.3%);background-size:42px 42px}
+body[data-design="7"] .topic-card{border:2px solid #171717;border-radius:0;text-transform:none;font-size:21px;box-shadow:7px 7px 0 #171717}
+body[data-design="7"] .quote-panel{background:#171717;border:2px solid #171717;border-radius:0;box-shadow:7px 7px 0 var(--accent)}
+body[data-design="7"] .theme-btn,.plain-btn,.topic-nav button{border:2px solid #171717;border-radius:0;box-shadow:3px 3px 0 #171717}
+body[data-design="7"] .next{border:2px solid white;border-radius:0;font-weight:700}
+body[data-design="7"] .theme-icon{border-radius:0;background:var(--accent)}
+
+/* 08 — Nordic */
+body[data-design="8"]{--bg:#eaf0f4;--ink:#2d4658;--muted:#7b91a0;--card:#fbfdff;--accent:#4e91a9;--line:#d5e1e8;--soft:#dce9ef;--radius:25px;--shadow:0 18px 42px #29495b14}
+body[data-design="8"]:before{background:radial-gradient(ellipse at 80% 0%,#b7d3dc88,transparent 40%),linear-gradient(135deg,transparent 70%,#c6dce455 70%)}
+body[data-design="8"] .topic-card{border-radius:26px 26px 26px 5px;min-height:145px}
+body[data-design="8"] .quote-panel{background:#2d4658;border-radius:26px 5px 26px 26px}
+body[data-design="8"] .opening{border-radius:18px 4px 18px 4px}
+
+/* 09 — Swiss Minimal */
+body[data-design="9"]{--bg:#f7f7f4;--ink:#222;--muted:#777;--card:#fff;--accent:#e13d32;--line:#deded9;--soft:#eeeeea;--radius:0;--shadow:none}
+body[data-design="9"]:before{background:linear-gradient(90deg,#222 1px,transparent 1px),linear-gradient(#222 1px,transparent 1px);background-size:48px 48px;opacity:.035}
+body[data-design="9"] .topic-card{border:0;border-top:5px solid var(--accent);border-radius:0;text-align:right;justify-content:flex-start;font-size:24px;min-height:145px;box-shadow:none}
+body[data-design="9"] .quote-panel{background:#fff;color:#222;border:1px solid #222;border-radius:0;box-shadow:none}
+body[data-design="9"] .quote-panel:before{color:var(--accent);opacity:.18}
+body[data-design="9"] .next{background:#222;color:white;border-radius:0;border:0}
+body[data-design="9"] .theme-btn{border-radius:0;box-shadow:none}
+
+/* 10 — Retro Modern */
+body[data-design="10"]{--bg:#f1e5d1;--ink:#49382e;--muted:#92745c;--card:#fff4df;--accent:#c45e3c;--line:#d9bea0;--soft:#e9d6b9;--radius:13px;--shadow:5px 6px 0 #d1b38f}
+body[data-design="10"]:before{background:radial-gradient(circle at 15% 15%,#d47a4b22 0 2px,transparent 3px);background-size:18px 18px;opacity:.65}
+body[data-design="10"] .topic-card{border:2px solid #9a6547;border-radius:13px 13px 13px 3px;box-shadow:5px 6px 0 #c89e76}
+body[data-design="10"] .quote-panel{background:#315b55;color:#fff3dc;border:2px solid #24443f;border-radius:13px 3px 13px 13px}
+body[data-design="10"] .theme-btn{border:2px solid #9a6547;box-shadow:3px 3px 0 #c89e76}
+
+/* 11 — Glass Universe */
+body[data-design="11"]{--bg:#dfe8f4;--ink:#253b5a;--muted:#6f829e;--card:#ffffff88;--accent:#647fbd;--line:#ffffffa8;--soft:#ffffff75;--radius:26px;--shadow:0 18px 55px #243e681f}
+body[data-design="11"]:before{background:radial-gradient(circle at 15% 20%,#9bc7efaa,transparent 30%),radial-gradient(circle at 85% 75%,#c4a9e8aa,transparent 32%),linear-gradient(135deg,#dce9f8,#e8e1f3)}
+body[data-design="11"] .opening,body[data-design="11"] .topic-card,body[data-design="11"] .theme-btn,body[data-design="11"] .plain-btn{background:#ffffff8c;backdrop-filter:blur(18px);border:1px solid #ffffffc9}
+body[data-design="11"] .quote-panel{background:linear-gradient(135deg,#314e79dd,#536b9cdd);backdrop-filter:blur(16px);border:1px solid #ffffff66;border-radius:28px 12px 28px 12px}
+body[data-design="11"] .topic-card{box-shadow:0 18px 55px #3e5d8b22,inset 0 1px #fff}
+
+/* 12 — Cyber Digital */
+body[data-design="12"]{--bg:#101b20;--ink:#d7fff4;--muted:#7ca99e;--card:#14262b;--accent:#45e0b3;--line:#24504b;--soft:#1b3437;--radius:5px;--shadow:0 0 24px #38d9ad18}
+body[data-design="12"]:before{background:linear-gradient(#3de0b20c 1px,transparent 1px),linear-gradient(90deg,#3de0b20c 1px,transparent 1px);background-size:25px 25px;opacity:.8}
+body[data-design="12"]:after{background:#45e0b3;opacity:.12}
+body[data-design="12"] .topic-card{border:1px solid #45e0b366;border-radius:5px;box-shadow:inset 0 0 24px #45e0b30c,0 0 22px #45e0b31a}
+body[data-design="12"] .quote-panel{background:#142b2c;border:1px solid #45e0b3;border-radius:5px}
+body[data-design="12"] .quote-panel:before{color:#45e0b3;opacity:.2}
+body[data-design="12"] .theme-btn{background:#142b2c;border-color:#45e0b3;border-radius:5px}
+body[data-design="12"] .theme-icon{color:#10221f;background:#45e0b3;border-radius:3px}
+
+/* 13 — Night Sky */
+body[data-design="13"]{--bg:#11152d;--ink:#f2efff;--muted:#aaa8c8;--card:#202548;--accent:#c3a9ff;--line:#41446d;--soft:#292e55;--radius:22px;--shadow:0 18px 45px #05071788}
+body[data-design="13"]:before{background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#c3a9ff 1px,transparent 1.5px),radial-gradient(ellipse at 50% 0%,#554d9b77,transparent 48%);background-size:47px 47px,83px 83px,auto;background-position:0 0,21px 17px,center;opacity:.38}
+body[data-design="13"] .topic-card{background:linear-gradient(145deg,#292e59,#1b2041);border-color:#56558a}
+body[data-design="13"] .quote-panel{background:linear-gradient(145deg,#29264e,#171c3a);border:1px solid #625a91;border-radius:22px 22px 6px 22px}
+body[data-design="13"] .theme-icon{box-shadow:0 0 20px #c3a9ff77}
+
+/* 14 — Clay Studio */
+body[data-design="14"]{--bg:#f0e9e2;--ink:#55453d;--muted:#927f73;--card:#f9f2eb;--accent:#d18b70;--line:#e6d8cd;--soft:#eadbd0;--radius:30px;--shadow:9px 10px 22px #cbb9ab,-8px -8px 20px #fffaf4}
+body[data-design="14"]:before{background:radial-gradient(circle at 15% 10%,#e6b7a566,transparent 32%),radial-gradient(circle at 90% 85%,#b9c6bd77,transparent 30%)}
+body[data-design="14"] .topic-card{border:0;box-shadow:9px 10px 22px #cbb9ab,-8px -8px 20px #fffaf4;border-radius:30px}
+body[data-design="14"] .quote-panel{background:#e9d9ce;color:#55453d;border-radius:30px;box-shadow:inset 6px 6px 14px #d3c2b7,inset -6px -6px 14px #fff4e9}
+body[data-design="14"] .next{background:#f5e9df;color:#74584a;border:0;box-shadow:4px 4px 9px #cbb8aa,-4px -4px 9px #fff8f1}
+body[data-design="14"] .theme-btn{box-shadow:6px 6px 14px #cbb9ab,-6px -6px 14px #fffaf4;border:0}
+
+/* 15 — Experimental Art */
+body[data-design="15"]{--bg:#f4f0e8;--ink:#24252a;--muted:#777780;--card:#fffdf8;--accent:#ed5b42;--line:#24252a;--soft:#e8e1d6;--radius:18px;--shadow:0 15px 35px #24252a12}
+body[data-design="15"]:before{background:radial-gradient(ellipse at 95% 15%,#ed5b4233 0 12%,transparent 12.5%),radial-gradient(ellipse at 5% 85%,#4964a733 0 14%,transparent 14.5%),linear-gradient(125deg,transparent 49.7%,#24252a14 50%,transparent 50.3%);opacity:.9}
+body[data-design="15"] .topic-card{border:0;border-radius:18px 50px 18px 50px;text-align:right;justify-content:flex-start;padding:30px 28px;font-size:22px;min-height:150px;box-shadow:12px 12px 0 #ed5b422b}
+body[data-design="15"] .topic-card:before{opacity:.12;background:repeating-linear-gradient(135deg,transparent 0 12px,#ed5b42 13px 14px)}
+body[data-design="15"] .quote-panel{background:#293653;color:#fff;border-radius:50px 12px 50px 12px}
+body[data-design="15"] .quote-panel:before{font-size:150px;left:22px;top:-38px;color:#f4b5a8;opacity:.22}
+body[data-design="15"] .theme-btn{border-radius:7px 22px 7px 22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<main class="app">
+<header><button class="plain-btn" id="settingsOpen">تنظیمات</button></header>
+<section class="opening" id="opening"><p id="openingText"></p><div class="opening-tools"><button class="tiny" id="hideOpening">برداشتن از صفحه</button></div></section>
+<div class="theme-wrap" id="themeWrap"><button class="theme-btn" id="themeCycle"><span class="theme-icon" aria-hidden="true">✳</span><span id="themeLabel">تغییر حال‌وهوای صفحه · ۱ / ۱۵</span></button></div>
+<section class="topic-stage" id="topicStage"><button class="topic-card" id="topicCard" aria-label="موضوع فعلی"></button></section>
+<nav class="topic-nav" aria-label="مرور موضوع‌ها"><button id="prevTopic" aria-label="قبلی">‹</button><span id="topicCounter"></span><button id="nextTopic" aria-label="بعدی">›</button></nav>
+<section class="quote-panel" id="quotePanel"><div class="quote-kicker"> </div><div class="quote-title" id="quoteTitle"></div><div class="quote" id="quoteText"></div><div class="quote-actions"><button class="next" id="another">جمله‌ی دیگر ↻</button></div></section>
+<button class="plain-btn archive-open" id="archiveOpen">دیدن همه‌ی موضوع‌ها و جمله‌ها</button>
+</main>
+<div class="modal-bg" id="modalBg"><div class="modal">
+<div class="modal-head"><b>تنظیمات</b><button class="close" id="closeModal">×</button></div>
+<div class="settings-card" id="settingsCard">
+<p>بخش جمله‌ی آغازین</p><label for="openingEdit">متن جمله</label><textarea id="openingEdit"></textarea>
+<button class="save" id="saveOpening" style="margin-top:8px">ذخیره‌ی جمله</button>
+<button class="small-action delete" id="deleteOpening" style="margin-top:8px">حذف جمله‌ی آغازین</button>
+<button class="small-action" id="restoreOpening" style="margin-top:8px">بازگرداندن جمله‌ی آغازین پیش‌فرض</button>
+<label class="checkline"><input type="checkbox" id="themeVisible"> نمایش دکمه‌ی تغییر طراحی در صفحه</label>
+</div>
+<div class="tabs"><button class="tab active" data-tab="manage">مدیریت</button><button class="tab" data-tab="addTopic">موضوع جدید</button><button class="tab" data-tab="addSentence">جمله جدید</button><button class="tab" data-tab="archive">آرشیو</button></div>
+<section id="manage"><div id="manageList"></div></section>
+<form id="addTopic" hidden><label for="topicName">نام موضوع</label><input id="topicName" required><button class="save">افزودن موضوع</button></form>
+<form id="addSentence" hidden><label for="topicSelect">موضوع</label><select id="topicSelect" required></select><label for="sentenceInput">جمله</label><textarea id="sentenceInput" required></textarea><button class="save">افزودن جمله</button></form>
+<section id="archive" hidden><div id="archiveList"></div></section>
+</div></div>
+<script>
+const starter=[
+{id:"hope",title:"امید داشتن",sentences:["لازم نیست از موفقیت مطمئن باشم تا امکان بهترشدن را جدی بگیرم.","یک حس بد، به‌تنهایی آینده را پیش‌بینی نمی‌کند."]},
+{id:"patience",title:"صبر کردن؛ هر چیزی زمان خودش را دارد",sentences:["قرار نیست الان معجزه کنم؛ تغییر زمان می‌برد.","رشد و نتیجه همیشه فوری و قابل مشاهده نیستند.","برای بعضی اتفاق‌ها باید فرصت کافی بدهم تا اثر تلاش‌هایم آشکار شود."]},
+{id:"feelings",title:"احساسات؛ من انسانم و احساسات دارم",sentences:["داشتن احساسات ناخوشایند طبیعی است؛ قرار نیست همیشه حالم خوب باشد.","احساساتم بخشی از تجربه‌ی انسانی من هستند، نه نشانه‌ی خراب‌بودن من.","می‌توانم احساس بدی داشته باشم و همچنان انتخاب سنجیده‌ای انجام بدهم."]},
+{id:"solving",title:"نیاز به حل کردن",sentences:["هر مسئله‌ای نیاز به حل فوری ندارد.","فکرکردن بیشتر همیشه به معنی نزدیک‌ترشدن به راه‌حل نیست."]},
+{id:"monitor",title:"نظارت بر خود",sentences:["لازم نیست دائماً حال و عملکردم را بررسی کنم.","گاهی به‌جای سنجیدن خودم، بهتر است درگیر تجربه‌ی همان لحظه شوم."]},
+{id:"uncertainty",title:"تحمل ابهام و سختی",sentences:["نامعلوم‌بودن نتیجه به معنی بدبودن نتیجه نیست.","می‌توانم بدون داشتن پاسخ همه‌ی سؤال‌ها، قدم بعدی را بردارم.","ناراحتی و ابهام سخت‌اند، اما لزوماً نشانه‌ی خطر یا نیاز به توقف نیستند."]},
+{id:"mistake",title:"ترس از اشتباه کردن",sentences:["لازم نیست همیشه بهترین واکنش را داشته باشم؛ اگر اشتباه کنم، می‌توانم جبران کنم.","اشتباه‌کردن به معنی خراب‌شدن تمام مسیر نیست.","می‌توانم با اطلاعات فعلی تصمیم بگیرم و اگر لازم شد اصلاحش کنم."]},
+{id:"acceptance",title:"پذیرش",sentences:["پذیرش یعنی واقعیتِ اکنون را ببینم، نه اینکه از بهترشدن دست بکشم.","لازم نیست با هر احساسی بجنگم یا فوراً تغییرش بدهم.","می‌توانم چیزی را در حال حاضر نپسندم و در عین حال وجودش را بپذیرم."]},
+{id:"journey",title:"اهمیت مسیر، نه موقعیت فعلی",sentences:["در مسیر بودن مهم‌تر از این است که همین الان به نتیجه رسیده باشم.","یک روز یا یک حال بد، معیار مناسبی برای قضاوت درباره‌ی کل مسیر نیست.","اگر نتیجه نگرفتم، هنوز فرصت یادگیری، اصلاح و انتخاب مسیر بهتر را دارم."]}
+];
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let data;try{data=JSON.parse(localStorage.getItem("masire-man-v2"))||starter}catch(e){data=starter}
+if(!Array.isArray(data))data=starter;
+let current=0,lastSentence={},design=((Number(localStorage.getItem("masire-design")||0)%15)+15)%15;
+let openingDefault="قرار نیست همه‌چیز را همین امروز حل کنم؛ می‌توانم قدم بعدی را بردارم و به مسیر فرصت بدهم.";
+let openingText=localStorage.getItem("masire-opening-text");
+if(openingText===null)openingText=openingDefault;
+let openingVisible=localStorage.getItem("masire-opening-visible")!=="false";
+let themeVisible=localStorage.getItem("masire-theme-button")!=="false";
+const designNames=["Editorial","Botanical","Soft Bloom","Night Studio","Quiet Luxury","Indigo Motion","Modern Brutalist","Nordic","Swiss Minimal","Retro Modern","Glass Universe","Cyber Digital","Night Sky","Clay Studio","Experimental Art"];
+function saveData(){localStorage.setItem("masire-man-v2",JSON.stringify(data));renderAll()}
+function setDesign(){document.body.dataset.design=design+1;localStorage.setItem("masire-design",design);$("themeLabel").textContent=`تغییر حال‌وهوای صفحه · ${design+1} / ۱۵`;$("themeCycle").title=designNames[design]}
+function pickSentence(t){if(!t||!t.sentences.length)return "برای این موضوع هنوز جمله‌ای ثبت نشده است.";let choices=t.sentences.map((_,i)=>i);if(choices.length>1&&lastSentence[t.id]!==undefined)choices=choices.filter(i=>i!==lastSentence[t.id]);let n=choices[Math.floor(Math.random()*choices.length)];lastSentence[t.id]=n;return t.sentences[n]}
+function renderTopic(){if(!data.length){$("topicCard").textContent="";$("quoteTitle").textContent="";$("quoteText").textContent="هنوز موضوعی اضافه نشده است."; $("topicCounter").textContent="۰ / ۰";return}
+current=(current+data.length)%data.length;let t=data[current];$("topicCard").textContent=t.title;$("quoteTitle").textContent=t.title;$("topicCounter").textContent=`${current+1} / ${data.length}`;$("quoteText").textContent=pickSentence(t)}
+function move(dir){if(data.length<2)return;let card=$("topicCard");card.classList.remove("out-left","out-right");card.classList.add(dir>0?"out-left":"out-right");setTimeout(()=>{current=(current+dir+data.length)%data.length;card.classList.remove("out-left","out-right");renderTopic()},210)}
+let sx=0,sy=0;$("topicStage").addEventListener("touchstart",e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
+$("topicStage").addEventListener("touchend",e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1)},{passive:true});
+$("prevTopic").onclick=()=>move(-1);$("nextTopic").onclick=()=>move(1);$("another").onclick=()=>{if(data.length){let t=data[current];$("quoteText").textContent=pickSentence(t)}};
+function renderAll(){if(!data.length){renderTopic()}else renderTopic();$("archiveList").innerHTML=data.map(t=>`<details class="archive-topic"><summary>${esc(t.title)}</summary>${t.sentences.map(s=>`<p>${esc(s)}</p>`).join("")||"<p>جمله‌ای ثبت نشده است.</p>"}</details>`).join("")||"<p>آرشیو خالی است.</p>";$("topicSelect").innerHTML=data.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join("");renderManage();$("opening").style.display=openingVisible&&openingText?"block":"none";$("openingText").textContent=openingText;$("themeWrap").style.display=themeVisible?"flex":"none";$("themeVisible").checked=themeVisible;$("openingEdit").value=openingText}
+function renderManage(){$("manageList").innerHTML=data.map(t=>`<div class="manage-item"><div class="manage-head"><b>${esc(t.title)}</b><span><button class="small-action" data-et="${esc(t.id)}">ویرایش</button> <button class="small-action delete" data-dt="${esc(t.id)}">حذف</button></span></div>${t.sentences.map((s,i)=>`<div class="sentence-line"><span>${esc(s)}</span><button class="small-action" data-es="${esc(t.id)}|${i}">ویرایش</button><button class="small-action delete" data-ds="${esc(t.id)}|${i}">حذف</button></div>`).join("")}</div>`).join("")||"<p>موضوعی وجود ندارد.</p>";
+document.querySelectorAll("[data-et]").forEach(b=>b.onclick=()=>{let t=data.find(x=>x.id===b.dataset.et),v=prompt("عنوان جدید:",t.title);if(v&&v.trim()){t.title=v.trim();saveData()}});
+document.querySelectorAll("[data-dt]").forEach(b=>b.onclick=()=>{let t=data.find(x=>x.id===b.dataset.dt);if(confirm("موضوع و جمله‌هایش حذف شوند؟")){data=data.filter(x=>x!==t);current=0;saveData()}});
+document.querySelectorAll("[data-es]").forEach(b=>b.onclick=()=>{let [id,i]=b.dataset.es.split("|"),t=data.find(x=>x.id===id),v=prompt("ویرایش جمله:",t.sentences[+i]);if(v&&v.trim()){t.sentences[+i]=v.trim();saveData()}});
+document.querySelectorAll("[data-ds]").forEach(b=>b.onclick=()=>{let [id,i]=b.dataset.ds.split("|"),t=data.find(x=>x.id===id);if(confirm("جمله حذف شود؟")){t.sentences.splice(+i,1);saveData()}})}
+function tab(name){["manage","addTopic","addSentence","archive"].forEach(id=>$(id).hidden=id!==name);document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));$("settingsCard").style.display=name==="archive"?"none":"block"}
+$("settingsOpen").onclick=()=>{$("modalBg").classList.add("show");tab("manage")};$("archiveOpen").onclick=()=>{$("modalBg").classList.add("show");tab("archive")};$("closeModal").onclick=()=> $("modalBg").classList.remove("show");$("modalBg").onclick=e=>{if(e.target===$("modalBg"))$("modalBg").classList.remove("show")};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$("themeCycle").onclick=()=>{design=(design+1)%15;setDesign()};
+$("hideOpening").onclick=()=>{openingVisible=false;localStorage.setItem("masire-opening-visible","false");renderAll()};
+$("saveOpening").onclick=()=>{openingText=$("openingEdit").value.trim();localStorage.setItem("masire-opening-text",openingText);openingVisible=!!openingText;localStorage.setItem("masire-opening-visible",String(openingVisible));renderAll()};
+$("deleteOpening").onclick=()=>{if(confirm("جمله‌ی آغازین حذف شود؟")){openingText="";localStorage.setItem("masire-opening-text","");openingVisible=false;localStorage.setItem("masire-opening-visible","false");renderAll()}};
+$("restoreOpening").onclick=()=>{openingText=openingDefault;openingVisible=true;localStorage.setItem("masire-opening-text",openingText);localStorage.setItem("masire-opening-visible","true");renderAll()};
+$("themeVisible").onchange=e=>{themeVisible=e.target.checked;localStorage.setItem("masire-theme-button",String(themeVisible));renderAll()};
+$("addTopic").onsubmit=e=>{e.preventDefault();let v=$("topicName").value.trim();if(!v)return;data.push({id:"custom-"+Date.now(),title:v,sentences:[]});$("topicName").value="";saveData();tab("manage")};
+$("addSentence").onsubmit=e=>{e.preventDefault();let t=data.find(x=>x.id===$("topicSelect").value),v=$("sentenceInput").value.trim();if(t&&v){t.sentences.push(v);$("sentenceInput").value="";saveData();tab("manage")}};
+setDesign();renderAll();
+</script></body></html>
