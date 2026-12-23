@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;transition:background .5s,color .4s;min-height:100vh}
 button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:690px;margin:auto;padding:20px 18px 54px}
 header{display:flex;justify-content:flex-end;margin-bottom:20px}.plain-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:12px;font-size:11px}
-.opening{position:relative;padding:16px 18px;margin-bottom:24px;border-radius:18px;background:var(--soft);border:1px solid var(--line);transition:.4s}
+.opening{position:relative;cursor:pointer;padding:16px 18px;margin-bottom:24px;border-radius:18px;background:var(--soft);border:1px solid var(--line);transition:.4s}
 .opening:before{content:"";position:absolute;right:0;top:16px;bottom:16px;width:3px;border-radius:4px;background:var(--accent)}
 .opening p{margin:0;font-size:14px;line-height:2.1;padding-right:5px}.opening-tools{display:flex;justify-content:flex-start;margin-top:7px}.tiny{border:0;background:transparent;color:var(--muted);font-size:10px;padding:3px}
 .theme-wrap{display:flex;justify-content:center;margin:0 0 24px}
@@ -182,9 +182,11 @@ body[data-design="15"] .theme-btn{border-radius:7px 22px 7px 22px}
 <div class="modal-bg" id="modalBg"><div class="modal">
 <div class="modal-head"><b>تنظیمات</b><button class="close" id="closeModal">×</button></div>
 <div class="settings-card" id="settingsCard">
-<p>بخش جمله‌ی آغازین</p><label for="openingEdit">متن جمله</label><textarea id="openingEdit"></textarea>
-<button class="save" id="saveOpening" style="margin-top:8px">ذخیره‌ی جمله</button>
-<button class="small-action delete" id="deleteOpening" style="margin-top:8px">حذف جمله‌ی آغازین</button>
+<p>جمله‌های آغازین</p>
+<div id="openingSentencesList"></div>
+<label for="openingNewSentence" style="margin-top:14px">افزودن جمله‌ی تازه</label>
+<textarea id="openingNewSentence" placeholder="جمله‌ی جدید را بنویس..."></textarea>
+<button class="save" id="addOpeningSentence" style="margin-top:8px">افزودن جمله</button>
 <button class="small-action" id="restoreOpening" style="margin-top:8px">بازگرداندن جمله‌ی آغازین پیش‌فرض</button>
 <label class="checkline"><input type="checkbox" id="themeVisible"> نمایش دکمه‌ی تغییر طراحی در صفحه</label>
 </div>
@@ -200,19 +202,33 @@ const starter=[
 {id:"patience",title:"صبر کردن؛ هر چیزی زمان خودش را دارد",sentences:["قرار نیست الان معجزه کنم؛ تغییر زمان می‌برد.","رشد و نتیجه همیشه فوری و قابل مشاهده نیستند.","برای بعضی اتفاق‌ها باید فرصت کافی بدهم تا اثر تلاش‌هایم آشکار شود."]},
 {id:"feelings",title:"احساسات؛ من انسانم و احساسات دارم",sentences:["داشتن احساسات ناخوشایند طبیعی است؛ قرار نیست همیشه حالم خوب باشد.","احساساتم بخشی از تجربه‌ی انسانی من هستند، نه نشانه‌ی خراب‌بودن من.","می‌توانم احساس بدی داشته باشم و همچنان انتخاب سنجیده‌ای انجام بدهم."]},
 {id:"solving",title:"نیاز به حل کردن",sentences:["هر مسئله‌ای نیاز به حل فوری ندارد.","فکرکردن بیشتر همیشه به معنی نزدیک‌ترشدن به راه‌حل نیست."]},
-{id:"monitor",title:"نظارت بر خود",sentences:["لازم نیست دائماً حال و عملکردم را بررسی کنم.","گاهی به‌جای سنجیدن خودم، بهتر است درگیر تجربه‌ی همان لحظه شوم."]},
+{id:"monitor",title:"نظارت بر خود",sentences:["لازم نیست دائماً حال و عملکردم را بررسی کنم.","گاهی به‌جای سنجیدن خودم، بهتر است درگیر تجربه‌ی همان لحظه شوم.","اینکه یک رفتار قدیمی دوباره ظاهر شده، به معنی این نیست که تمام پیشرفت قبلیت از بین رفته."]},
 {id:"uncertainty",title:"تحمل ابهام و سختی",sentences:["نامعلوم‌بودن نتیجه به معنی بدبودن نتیجه نیست.","می‌توانم بدون داشتن پاسخ همه‌ی سؤال‌ها، قدم بعدی را بردارم.","ناراحتی و ابهام سخت‌اند، اما لزوماً نشانه‌ی خطر یا نیاز به توقف نیستند."]},
 {id:"mistake",title:"ترس از اشتباه کردن",sentences:["لازم نیست همیشه بهترین واکنش را داشته باشم؛ اگر اشتباه کنم، می‌توانم جبران کنم.","اشتباه‌کردن به معنی خراب‌شدن تمام مسیر نیست.","می‌توانم با اطلاعات فعلی تصمیم بگیرم و اگر لازم شد اصلاحش کنم."]},
 {id:"acceptance",title:"پذیرش",sentences:["پذیرش یعنی واقعیتِ اکنون را ببینم، نه اینکه از بهترشدن دست بکشم.","لازم نیست با هر احساسی بجنگم یا فوراً تغییرش بدهم.","می‌توانم چیزی را در حال حاضر نپسندم و در عین حال وجودش را بپذیرم."]},
-{id:"journey",title:"اهمیت مسیر، نه موقعیت فعلی",sentences:["در مسیر بودن مهم‌تر از این است که همین الان به نتیجه رسیده باشم.","یک روز یا یک حال بد، معیار مناسبی برای قضاوت درباره‌ی کل مسیر نیست.","اگر نتیجه نگرفتم، هنوز فرصت یادگیری، اصلاح و انتخاب مسیر بهتر را دارم."]}
+{id:"journey",title:"اهمیت مسیر، نه موقعیت فعلی",sentences:["در مسیر بودن مهم‌تر از این است که همین الان به نتیجه رسیده باشم.","یک روز یا یک حال بد، معیار مناسبی برای قضاوت درباره‌ی کل مسیر نیست.","اگر نتیجه نگرفتم، هنوز فرصت یادگیری، اصلاح و انتخاب مسیر بهتر را دارم."]},
+{id:"custom-1797894271732",title:"عجله برای نتیجه و مقایسه با گذشته",sentences:["3. گذشته رو برای یاد گرفتن به خاطر میارم، نه برای مقایسه و قضاوت خودم.","نتیجه نگرفتن فوری، به معنی عقب‌گرد نیست.",". لازم نیست برای اطمینان از پیشرفتم، مدام نتیجه و وضعیت خودم را بررسی کنم."]},
+{id:"custom-1797895499552",title:"اطمینان",sentences:["می‌تونم به تصمیمم اعتماد کنم و در صورت نیاز، مسیرم رو اصلاح کنم.","«تردیدهای لحظه‌ای نباید باعث بشن به توانایی‌هام، تصمیم‌هام و مسیرم دوباره شک کنم.»","برای تصمیم‌گیری، به شناخت و شواهد نیاز دارم، نه اطمینان صددرصدی"]},
+{id:"custom-1797897046198",title:"جمعیت",sentences:["یکی از آزادی‌های مهم در ارتباطات اینه که آدم اجازه بده مکالمه کاملاً تحت کنترلش نباشه."]},
+{id:"custom-1797898196333",title:"جملات اغازین",sentences:["وقتی روی یک مسئله تمرکز می‌کنم، بقیه مسائل رو رها نکردم؛ فقط دارم به هرکدوم در زمان خودش رسیدگی می‌کنم.\nلازم نیست بین تمام راهکارهای درست، بهترین رو پیدا کنم؛ انتخاب یک راه مناسب، به معنی از دست دادن بقیه فرصت‌ها نیست.انتخاب کردن یک راه به معنی این نیست که بقیه خراب میشن .\n«نمی‌تونم تمام مشکلاتم رو با یک تصمیم یا یک تغییر برطرف کنم؛هرکدوم مسیر و زمان خودش رو داره\n «بعضی تغییرات به زمان و تکرار نیاز دارن؛ نمی‌تونم از یک فرایند تدریجی، انتظار نتیجه فوری داشته باشم.»\n «زمانی که برای تغییر صرف می‌کنم، بخشی از خود فرایند تغییره؛ نه زمانی که بیهوده از دست رفته.»\n «قرار نیست در هر مقطع، تمام مشکلاتم رو پشت سر گذاشته باشم؛ من هم محدودیت زمان و توان دارم.»"]}
 ];
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let data;try{data=JSON.parse(localStorage.getItem("masire-man-v2"))||starter}catch(e){data=starter}
 if(!Array.isArray(data))data=starter;
 let current=0,lastSentence={},design=((Number(localStorage.getItem("masire-design")||0)%15)+15)%15;
 let openingDefault="قرار نیست همه‌چیز را همین امروز حل کنم؛ می‌توانم قدم بعدی را بردارم و به مسیر فرصت بدهم.";
-let openingText=localStorage.getItem("masire-opening-text");
-if(openingText===null)openingText=openingDefault;
+let openingSentences;
+try {
+  const savedOpeningList=localStorage.getItem("masire-opening-list");
+  if(savedOpeningList!==null) openingSentences=JSON.parse(savedOpeningList);
+  else {
+    const legacyOpening=localStorage.getItem("masire-opening-text");
+    openingSentences=legacyOpening ? legacyOpening.split(/\\n+/).map(x=>x.trim()).filter(Boolean) : [openingDefault];
+    localStorage.setItem("masire-opening-list",JSON.stringify(openingSentences));
+  }
+} catch(e) { openingSentences=[openingDefault]; }
+if(!Array.isArray(openingSentences)) openingSentences=[openingDefault];
+let openingCurrent="";
 let openingVisible=localStorage.getItem("masire-opening-visible")!=="false";
 let themeVisible=localStorage.getItem("masire-theme-button")!=="false";
 const designNames=["Editorial","Botanical","Soft Bloom","Night Studio","Quiet Luxury","Indigo Motion","Modern Brutalist","Nordic","Swiss Minimal","Retro Modern","Glass Universe","Cyber Digital","Night Sky","Clay Studio","Experimental Art"];
@@ -225,7 +241,14 @@ function move(dir){if(data.length<2)return;let card=$("topicCard");card.classLis
 let sx=0,sy=0;$("topicStage").addEventListener("touchstart",e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
 $("topicStage").addEventListener("touchend",e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1)},{passive:true});
 $("prevTopic").onclick=()=>move(-1);$("nextTopic").onclick=()=>move(1);$("another").onclick=()=>{if(data.length){let t=data[current];$("quoteText").textContent=pickSentence(t)}};
-function renderAll(){if(!data.length){renderTopic()}else renderTopic();$("archiveList").innerHTML=data.map(t=>`<details class="archive-topic"><summary>${esc(t.title)}</summary>${t.sentences.map(s=>`<p>${esc(s)}</p>`).join("")||"<p>جمله‌ای ثبت نشده است.</p>"}</details>`).join("")||"<p>آرشیو خالی است.</p>";$("topicSelect").innerHTML=data.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join("");renderManage();$("opening").style.display=openingVisible&&openingText?"block":"none";$("openingText").textContent=openingText;$("themeWrap").style.display=themeVisible?"flex":"none";$("themeVisible").checked=themeVisible;$("openingEdit").value=openingText}
+function renderAll(){if(!data.length){renderTopic()}else renderTopic();$("archiveList").innerHTML=data.map(t=>`<details class="archive-topic"><summary>${esc(t.title)}</summary>${t.sentences.map(s=>`<p>${esc(s)}</p>`).join("")||"<p>جمله‌ای ثبت نشده است.</p>"}</details>`).join("")||"<p>آرشیو خالی است.</p>";$("topicSelect").innerHTML=data.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join("");renderManage();$("opening").style.display=openingVisible&&openingSentences.length?"block":"none";if(!openingCurrent||!openingSentences.includes(openingCurrent))openingCurrent=openingSentences[0]||"";$("openingText").textContent=openingCurrent;$("themeWrap").style.display=themeVisible?"flex":"none";$("themeVisible").checked=themeVisible;renderOpeningSentences()}
+function saveOpeningSentences(){localStorage.setItem("masire-opening-list",JSON.stringify(openingSentences));renderAll()}
+function renderOpeningSentences(){
+  const list=$("openingSentencesList");
+  list.innerHTML=openingSentences.map((sentence,i)=>`<div class="sentence-line"><span>${esc(sentence)}</span><button class="small-action" data-opening-edit="${i}">ویرایش</button><button class="small-action delete" data-opening-delete="${i}">حذف</button></div>`).join("")||"<p>هنوز جمله‌ای ثبت نشده است.</p>";
+  list.querySelectorAll("[data-opening-edit]").forEach(b=>b.onclick=()=>{const i=+b.dataset.openingEdit;const v=prompt("متن جدید جمله:",openingSentences[i]);if(v&&v.trim()){openingSentences[i]=v.trim();saveOpeningSentences()}});
+  list.querySelectorAll("[data-opening-delete]").forEach(b=>b.onclick=()=>{const i=+b.dataset.openingDelete;if(confirm("این جمله حذف شود؟")){openingSentences.splice(i,1);if(!openingSentences.includes(openingCurrent))openingCurrent="";saveOpeningSentences()}});
+}
 function renderManage(){$("manageList").innerHTML=data.map(t=>`<div class="manage-item"><div class="manage-head"><b>${esc(t.title)}</b><span><button class="small-action" data-et="${esc(t.id)}">ویرایش</button> <button class="small-action delete" data-dt="${esc(t.id)}">حذف</button></span></div>${t.sentences.map((s,i)=>`<div class="sentence-line"><span>${esc(s)}</span><button class="small-action" data-es="${esc(t.id)}|${i}">ویرایش</button><button class="small-action delete" data-ds="${esc(t.id)}|${i}">حذف</button></div>`).join("")}</div>`).join("")||"<p>موضوعی وجود ندارد.</p>";
 document.querySelectorAll("[data-et]").forEach(b=>b.onclick=()=>{let t=data.find(x=>x.id===b.dataset.et),v=prompt("عنوان جدید:",t.title);if(v&&v.trim()){t.title=v.trim();saveData()}});
 document.querySelectorAll("[data-dt]").forEach(b=>b.onclick=()=>{let t=data.find(x=>x.id===b.dataset.dt);if(confirm("موضوع و جمله‌هایش حذف شوند؟")){data=data.filter(x=>x!==t);current=0;saveData()}});
@@ -235,10 +258,10 @@ function tab(name){["manage","addTopic","addSentence","archive"].forEach(id=>$(i
 $("settingsOpen").onclick=()=>{$("modalBg").classList.add("show");tab("manage")};$("archiveOpen").onclick=()=>{$("modalBg").classList.add("show");tab("archive")};$("closeModal").onclick=()=> $("modalBg").classList.remove("show");$("modalBg").onclick=e=>{if(e.target===$("modalBg"))$("modalBg").classList.remove("show")};
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 $("themeCycle").onclick=()=>{design=(design+1)%15;setDesign()};
-$("hideOpening").onclick=()=>{openingVisible=false;localStorage.setItem("masire-opening-visible","false");renderAll()};
-$("saveOpening").onclick=()=>{openingText=$("openingEdit").value.trim();localStorage.setItem("masire-opening-text",openingText);openingVisible=!!openingText;localStorage.setItem("masire-opening-visible",String(openingVisible));renderAll()};
-$("deleteOpening").onclick=()=>{if(confirm("جمله‌ی آغازین حذف شود؟")){openingText="";localStorage.setItem("masire-opening-text","");openingVisible=false;localStorage.setItem("masire-opening-visible","false");renderAll()}};
-$("restoreOpening").onclick=()=>{openingText=openingDefault;openingVisible=true;localStorage.setItem("masire-opening-text",openingText);localStorage.setItem("masire-opening-visible","true");renderAll()};
+$("hideOpening").onclick=(e)=>{e.stopPropagation();openingVisible=false;localStorage.setItem("masire-opening-visible","false");renderAll()};
+$("opening").onclick=(e)=>{if(e.target.closest("button"))return;if(openingSentences.length>1){let choices=openingSentences.filter(x=>x!==openingCurrent);openingCurrent=choices[Math.floor(Math.random()*choices.length)];$("openingText").textContent=openingCurrent}};
+$("addOpeningSentence").onclick=()=>{const v=$("openingNewSentence").value.trim();if(v){openingSentences.push(v);$("openingNewSentence").value="";if(openingSentences.length===1)openingCurrent=v;saveOpeningSentences()}};
+$("restoreOpening").onclick=()=>{if(!openingSentences.includes(openingDefault))openingSentences.unshift(openingDefault);openingVisible=true;localStorage.setItem("masire-opening-visible","true");openingCurrent=openingDefault;saveOpeningSentences()};
 $("themeVisible").onchange=e=>{themeVisible=e.target.checked;localStorage.setItem("masire-theme-button",String(themeVisible));renderAll()};
 $("addTopic").onsubmit=e=>{e.preventDefault();let v=$("topicName").value.trim();if(!v)return;data.push({id:"custom-"+Date.now(),title:v,sentences:[]});$("topicName").value="";saveData();tab("manage")};
 $("addSentence").onsubmit=e=>{e.preventDefault();let t=data.find(x=>x.id===$("topicSelect").value),v=$("sentenceInput").value.trim();if(t&&v){t.sentences.push(v);$("sentenceInput").value="";saveData();tab("manage")}};
